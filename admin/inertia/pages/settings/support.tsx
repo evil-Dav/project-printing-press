@@ -42,8 +42,8 @@ export default function SupportPage() {
               className="block mb-4 rounded-lg overflow-hidden hover:opacity-90 transition-opacity"
             >
               <img
-                src="/rogue-support-banner.webp"
-                alt="Rogue Support — Conquer Your Home Network"
+                src="/the_alcove_banner_cyber_arm_raised_fist.svg"
+                alt="The Alcove"
                 className="w-full"
               />
             </a>
