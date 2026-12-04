@@ -164,7 +164,7 @@ BLOCKS = [
         f'''        <img
           src={{compact ? '/{ASSET_MARK}' : '/{ASSET_BANNER}'}}
           alt="The Alcove"
-          className={{compact ? 'h-12 w-12 object-contain' : 'h-[175px] w-auto max-w-full object-contain'}}
+          className={{compact ? 'h-12 w-12 object-contain' : 'h-[240px] w-auto max-w-full object-contain'}}
         />''',
     ),
 
@@ -188,6 +188,17 @@ BLOCKS = [
         '''        {compact && (
           <h1 className="font-bold text-desert-green text-2xl">Command Center</h1>
         )}''',
+    ),
+
+    (
+        "admin/inertia/layouts/AppLayout.tsx",
+        '''      <hr className={
+        classNames(
+          "text-desert-green font-semibold h-[1.5px] bg-desert-green border-none",
+          !compact && window.location.pathname !== '/home' ? "mt-12 md:mt-0" : "mt-0"
+        )} />
+''',
+        '',
     ),
     (
         "admin/inertia/components/StyledSidebar.tsx",
@@ -232,7 +243,7 @@ UPGRADE_BLOCKS = [
         f'''        <img
           src={{compact ? '/{ASSET_MARK}' : '/{ASSET_BANNER}'}}
           alt="The Alcove"
-          className={{compact ? 'h-12 w-12 object-contain' : 'h-[175px] w-auto max-w-full object-contain'}}
+          className={{compact ? 'h-12 w-12 object-contain' : 'h-[240px] w-auto max-w-full object-contain'}}
         />''',
     ),
 
@@ -256,6 +267,17 @@ UPGRADE_BLOCKS = [
         '''        {compact && (
           <h1 className="font-bold text-desert-green text-2xl">Command Center</h1>
         )}''',
+    ),
+
+    (
+        "admin/inertia/layouts/AppLayout.tsx",
+        '''      <hr className={
+        classNames(
+          "text-desert-green font-semibold h-[1.5px] bg-desert-green border-none",
+          !compact && window.location.pathname !== '/home' ? "mt-12 md:mt-0" : "mt-0"
+        )} />
+''',
+        '',
     ),
     (
         "admin/inertia/components/StyledSidebar.tsx",

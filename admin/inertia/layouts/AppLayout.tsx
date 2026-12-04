@@ -48,17 +48,12 @@ export default function AppLayout({
         <img
           src={compact ? '/the_alcove_banner_hammer_sickle.svg' : '/the_alcove_banner_cyber_arm_raised_fist.svg'}
           alt="The Alcove"
-          className={compact ? 'h-12 w-12 object-contain' : 'h-[175px] w-auto max-w-full object-contain'}
+          className={compact ? 'h-12 w-12 object-contain' : 'h-[240px] w-auto max-w-full object-contain'}
         />
         {compact && (
           <h1 className="font-bold text-desert-green text-2xl">Command Center</h1>
         )}
       </div>
-      <hr className={
-        classNames(
-          "text-desert-green font-semibold h-[1.5px] bg-desert-green border-none",
-          !compact && window.location.pathname !== '/home' ? "mt-12 md:mt-0" : "mt-0"
-        )} />
       <div className="flex-1 w-full bg-desert">{children}</div>
       <Footer />
 
