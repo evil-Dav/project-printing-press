@@ -114,16 +114,19 @@ get_local_ip() {
     ip="$(hostname -I 2>/dev/null | awk '{print $1}')"
   fi
   if [[ -z "$ip" ]] && command -v ip >/dev/null; then
-    ip="$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for (i=1; i<=NF; i++) if ($i=="src") {print $(i+1); exit}}')"
+    ip="$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for (i=1; i<=NF; i++) if ($i=="src") print $(i+1)}')"
   fi
   if [[ -z "$ip" ]] && command -v ip >/dev/null; then
-    ip="$(ip -4 addr show scope global 2>/dev/null | awk '/inet / {print $2; exit}' | cut -d/ -f1)"
+    ip="$(ip -4 addr show scope global 2>/dev/null | awk '/inet / {print $2}' | cut -d/ -f1)"
+    ip="${ip%%$'\n'*}"
   fi
   echo "$ip"
 }
 
 generate_secret() {
-  tr -dc 'A-Za-z0-9' < /dev/urandom | head -c 32
+  # head|tr|cut (not tr|head): with pipefail, an early-exiting consumer
+  # SIGPIPEs the producer and kills the script under set -e
+  head -c 64 /dev/urandom | LC_ALL=C tr -dc 'A-Za-z0-9' | cut -c1-32
 }
 
 create_alcove_directory() {
