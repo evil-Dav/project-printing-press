@@ -228,6 +228,19 @@ BLOCKS = [
         'org.opencontainers.image.title="Project NOMAD" \\\n      org.opencontainers.image.description="The Project NOMAD Official Docker image" \\',
         'org.opencontainers.image.title="The Alcove" \\\n      org.opencontainers.image.description="The Alcove offline knowledge server image" \\',
     ),
+
+
+    # Alcove deployment runtime names (compose project: the-alcove).
+    (
+        "admin/app/services/docker_service.ts",
+        "public static NOMAD_NETWORK = 'project-nomad_default'",
+        "public static NOMAD_NETWORK = 'the-alcove_default'",
+    ),
+    (
+        "admin/app/services/docker_service.ts",
+        "public static ADMIN_CONTAINER_NAME = 'nomad_admin'",
+        "public static ADMIN_CONTAINER_NAME = 'alcove_admin'",
+    ),
 ]
 
 UPGRADE_BLOCKS = [
