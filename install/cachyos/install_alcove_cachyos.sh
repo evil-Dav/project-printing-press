@@ -108,7 +108,18 @@ enable_docker() {
 }
 
 get_local_ip() {
-  hostname -I | awk '{print $1}'
+  local ip=""
+  # GNU hostname supports -I; Arch/CachyOS hostname does not, so fall back to ip(8)
+  if command -v hostname >/dev/null && hostname -I >/dev/null 2>&1; then
+    ip="$(hostname -I 2>/dev/null | awk '{print $1}')"
+  fi
+  if [[ -z "$ip" ]] && command -v ip >/dev/null; then
+    ip="$(ip -4 route get 1.1.1.1 2>/dev/null | awk '{for (i=1; i<=NF; i++) if ($i=="src") {print $(i+1); exit}}')"
+  fi
+  if [[ -z "$ip" ]] && command -v ip >/dev/null; then
+    ip="$(ip -4 addr show scope global 2>/dev/null | awk '/inet / {print $2; exit}' | cut -d/ -f1)"
+  fi
+  echo "$ip"
 }
 
 generate_secret() {
