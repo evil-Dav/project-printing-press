@@ -46,9 +46,9 @@ export default function AppLayout({
         onClick={() => router.visit('/home')}
       >
         <img
-          src="/alcove-primary.svg"
+          src={compact ? '/the_alcove_banner_hammer_sickle.svg' : '/the_alcove_banner_cyber_arm_raised_fist.svg'}
           alt="The Alcove"
-          className={compact ? 'h-12 w-12 object-contain' : 'h-40 w-40 object-contain'}
+          className={compact ? 'h-12 w-12 object-contain' : 'w-80 h-auto max-w-full object-contain'}
         />
         <h1
           className={classNames(

@@ -31,9 +31,9 @@ const FadingImage = ({  alt = "Fading image", className = "" }) => {
       isVisible ? 'opacity-100' : 'opacity-0'
     }`}>
       <img
-        src="/alcove-primary.svg"
+        src="/the_alcove_splash_orbit_mat_pcb.png"
         alt={alt}
-        className={`w-64 h-64 object-contain ${className}`}
+        className={`w-96 h-96 object-contain ${className}`}
       />
     </div>
   );

@@ -5,9 +5,9 @@ import api from '~/lib/api'
 import type { MapMarkerResponse } from '../../types/maps'
 
 export const PIN_COLORS = [
-  { id: 'orange', label: 'Orange', hex: '#a84a12' },
+  { id: 'orange', label: 'Orange', hex: '#cfa75f' },
   { id: 'red', label: 'Red', hex: '#994444' },
-  { id: 'green', label: 'Green', hex: '#424420' },
+  { id: 'green', label: 'Green', hex: '#4a2570' },
   { id: 'blue', label: 'Blue', hex: '#2563eb' },
   { id: 'purple', label: 'Purple', hex: '#7c3aed' },
   { id: 'yellow', label: 'Yellow', hex: '#ca8a04' },

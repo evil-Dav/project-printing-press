@@ -114,7 +114,7 @@ export default function ChatSidebar({
         )}
       </div>
       <div className="p-4 flex flex-col items-center justify-center gap-y-2">
-        <img src="/alcove-primary.svg" alt="The Alcove" className="h-28 w-28 mb-6 object-contain" />
+        <img src="/the_alcove_banner_hammer_sickle.svg" alt="The Alcove" className="w-40 h-28 mb-6 object-contain" />
         <StyledButton
           onClick={() => {
             // /chat is served by the admin app itself, so navigate in place rather than

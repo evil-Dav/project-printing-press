@@ -225,3 +225,10 @@ body {
 .themed-scrollbar:focus::-webkit-scrollbar-thumb:hover {
   background-color: var(--color-text-muted);
 }
+
+/* The Alcove: tiled background for the dark theme */
+[data-theme="dark"] body {
+  background-image: url('/the_alcove_tileable_background.svg');
+  background-repeat: repeat;
+  background-size: 690px auto;
+}

@@ -23,7 +23,7 @@ export default function ScaleUnitSelector({
           }}
           className="border-0 px-2 py-1"
           style={{
-            background: scaleUnit === 'metric' ? '#424420' : 'white',
+            background: scaleUnit === 'metric' ? '#4a2570' : 'white',
             color: scaleUnit === 'metric' ? 'white' : '#666',
             cursor: 'pointer',
           }}
@@ -39,7 +39,7 @@ export default function ScaleUnitSelector({
           }}
           className="border-0 px-2 py-1"
           style={{
-            background: scaleUnit === 'imperial' ? '#424420' : 'white',
+            background: scaleUnit === 'imperial' ? '#4a2570' : 'white',
             color: scaleUnit === 'imperial' ? 'white' : '#666',
             cursor: 'pointer',
           }}
@@ -55,7 +55,7 @@ export default function ScaleUnitSelector({
           }}
           className="border-0 px-2 py-1"
           style={{
-            background: scaleUnit === 'nautical' ? '#424420' : 'white',
+            background: scaleUnit === 'nautical' ? '#4a2570' : 'white',
             color: scaleUnit === 'nautical' ? 'white' : '#666',
             cursor: 'pointer',
           }}

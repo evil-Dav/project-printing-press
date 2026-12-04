@@ -1,0 +1,116 @@
+# The Alcove management services — Docker Compose configuration
+#
+# Rebranded deployment of the Project NOMAD management stack (Crosstalk Solutions).
+# The admin image is built LOCALLY as the-alcove:local by setup-cachyos.sh from the
+# rebrand/the-alcove branch, so it keeps the rebrand. The upstream auto-updater
+# sidecar is deliberately NOT deployed: it would replace the rebranded image.
+#
+# "replaceme" values are filled in by setup-cachyos.sh (secrets and URL).
+name: the-alcove
+
+x-logging: &default-logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+services:
+  admin:
+    image: the-alcove:local
+    pull_policy: never
+    container_name: alcove_admin
+    logging: *default-logging
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8080:8080"
+    volumes:
+      # Single source of truth for all Alcove data (ZIMs, models, notes, ...).
+      # Keep the host path on the LEFT in sync with NOMAD_STORAGE_PATH below
+      # and with the disk-collector volume.
+      - /srv/the-alcove-storage:/app/storage
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - NODE_ENV=production
+      - NOMAD_STORAGE_PATH=/srv/the-alcove-storage
+      - PORT=8080
+      - LOG_LEVEL=info
+      # APP_KEY must be at least 16 chars or the container will not start.
+      - APP_KEY=replaceme
+      - HOST=0.0.0.0
+      # URL is the address you access the dashboard at.
+      - URL=replaceme
+      - DB_HOST=mysql
+      - DB_PORT=3306
+      - DB_DATABASE=nomad
+      - DB_USER=nomad_user
+      # Must match MYSQL_PASSWORD in the mysql service.
+      - DB_PASSWORD=replaceme
+      - DB_NAME=nomad
+      - DB_SSL=false
+      - REDIS_HOST=redis
+      - REDIS_PORT=6379
+      - DISABLE_COMPRESSION=false
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  dozzle:
+    image: amir20/dozzle:v10.0
+    container_name: alcove_dozzle
+    logging: *default-logging
+    restart: unless-stopped
+    ports:
+      - "9999:8080"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - DOZZLE_ENABLE_ACTIONS=false
+      - DOZZLE_ENABLE_SHELL=false
+  mysql:
+    image: mysql:8.0
+    container_name: alcove_mysql
+    logging: *default-logging
+    restart: unless-stopped
+    environment:
+      - MYSQL_ROOT_PASSWORD=replaceme
+      - MYSQL_DATABASE=nomad
+      - MYSQL_USER=nomad_user
+      # Must match DB_PASSWORD in the admin service.
+      - MYSQL_PASSWORD=replaceme
+    volumes:
+      - /opt/the-alcove/mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+  redis:
+    image: redis:7-alpine
+    container_name: alcove_redis
+    logging: *default-logging
+    restart: unless-stopped
+    volumes:
+      - /opt/the-alcove/redis:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+  disk-collector:
+    image: ghcr.io/crosstalk-solutions/project-nomad-disk-collector:latest
+    pull_policy: always
+    container_name: alcove_disk_collector
+    logging: *default-logging
+    restart: unless-stopped
+    volumes:
+      - /:/host:ro,rslave
+      # Must match the admin storage path above exactly.
+      - /srv/the-alcove-storage:/storage
