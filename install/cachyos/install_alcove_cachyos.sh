@@ -145,7 +145,6 @@ download_files() {
     chmod +x "${ALCOVE_DIR}/${s}"
   done
   log "Files downloaded to $ALCOVE_DIR"
-  echo "$compose"
 }
 
 configure_compose() {
@@ -228,9 +227,8 @@ main() {
   install_dependencies
   enable_docker
   create_alcove_directory
-  local compose
-  compose="$(download_files)"
-  configure_compose "$compose"
+  download_files
+  configure_compose "${ALCOVE_DIR}/compose.yml"
   install_systemd_service
   start_stack
 
