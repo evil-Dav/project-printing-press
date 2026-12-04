@@ -3,7 +3,7 @@
 /* The Alcove theme — wine / deep plum / violet / brass / cream */
 @theme {
   --color-desert-white: #2d1648;
-  --color-desert-sand: #1b1020;
+  --color-desert-sand: #9e7731;
 
   --color-desert-green-darker: #f2e4b7;
   --color-desert-green-dark: #f2e4b7;
@@ -61,7 +61,7 @@ body {
 /* Night Ops — deeper plum variant of the Alcove theme */
 [data-theme="dark"] {
   /* Backgrounds: deep plum niche over the dark UI base */
-  --color-desert-sand: #1b1020;
+  --color-desert-sand: #9e7731;
   --color-desert-white: #2d1648;
 
   /* Text: cream for readability */

@@ -72,7 +72,7 @@ LIGHT_MAP = [
 
 DARK_MAP = [
     # backgrounds
-    ("#1c1b16", "#1b1020"),  # sand dark -> plum dark UI background
+    ("#1c1b16", "#9e7731"),  # sand dark -> bronze sand UI background
     ("#2a2918", "#241831"),  # white dark / popup bg -> plum-tinted surface
     ("#353420", "#2d1f3f"),  # popup input bg / surface-secondary
     ("#3d3c2a", "#352549"),  # surface-elevated
@@ -164,8 +164,30 @@ BLOCKS = [
         f'''        <img
           src={{compact ? '/{ASSET_MARK}' : '/{ASSET_BANNER}'}}
           alt="The Alcove"
-          className={{compact ? 'h-12 w-12 object-contain' : 'w-80 h-auto max-w-full object-contain'}}
+          className={{compact ? 'h-12 w-12 object-contain' : 'h-[175px] w-auto max-w-full object-contain'}}
         />''',
+    ),
+
+    (
+        "admin/inertia/layouts/AppLayout.tsx",
+        '''          compact ? 'gap-3 p-3 flex-row' : 'gap-2 p-2 flex-col'
+''',
+        '''          compact ? 'gap-3 p-3 flex-row' : 'flex-col py-[5px]'
+''',
+    ),
+    (
+        "admin/inertia/layouts/AppLayout.tsx",
+        '''        <h1
+          className={classNames(
+            'font-bold text-desert-green',
+            compact ? 'text-2xl' : 'text-5xl'
+          )}
+        >
+          Command Center
+        </h1>''',
+        '''        {compact && (
+          <h1 className="font-bold text-desert-green text-2xl">Command Center</h1>
+        )}''',
     ),
     (
         "admin/inertia/components/StyledSidebar.tsx",
@@ -210,8 +232,30 @@ UPGRADE_BLOCKS = [
         f'''        <img
           src={{compact ? '/{ASSET_MARK}' : '/{ASSET_BANNER}'}}
           alt="The Alcove"
-          className={{compact ? 'h-12 w-12 object-contain' : 'w-80 h-auto max-w-full object-contain'}}
+          className={{compact ? 'h-12 w-12 object-contain' : 'h-[175px] w-auto max-w-full object-contain'}}
         />''',
+    ),
+
+    (
+        "admin/inertia/layouts/AppLayout.tsx",
+        '''          compact ? 'gap-3 p-3 flex-row' : 'gap-2 p-2 flex-col'
+''',
+        '''          compact ? 'gap-3 p-3 flex-row' : 'flex-col py-[5px]'
+''',
+    ),
+    (
+        "admin/inertia/layouts/AppLayout.tsx",
+        '''        <h1
+          className={classNames(
+            'font-bold text-desert-green',
+            compact ? 'text-2xl' : 'text-5xl'
+          )}
+        >
+          Command Center
+        </h1>''',
+        '''        {compact && (
+          <h1 className="font-bold text-desert-green text-2xl">Command Center</h1>
+        )}''',
     ),
     (
         "admin/inertia/components/StyledSidebar.tsx",
