@@ -1,7 +1,7 @@
 <div align="center">
-<img src="admin/public/nomad-primary.svg" width="200" alt="Project NOMAD"/>
+<img src="admin/public/the_alcove_hero_banner.svg" width="600" alt="The Alcove"/>
 
-# Project NOMAD
+# The Alcove
 ### Knowledge That Never Goes Offline
 
 [![Website](https://img.shields.io/badge/Website-projectnomad.us-blue)](https://www.projectnomad.us)
