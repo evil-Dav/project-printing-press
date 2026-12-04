@@ -15,7 +15,7 @@ interface MarkerPinProps {
 
 const resolvePinColor = (color?: PinColorId | string | null, customColor?: string | null) => {
   if (customColor) return customColor
-  if (!color) return '#a84a12'
+  if (!color) return '#cfa75f'
 
   const preset = PIN_COLORS.find((pinColor) => pinColor.id === color)
   return preset?.hex ?? color

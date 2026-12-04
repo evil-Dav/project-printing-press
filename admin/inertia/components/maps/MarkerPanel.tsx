@@ -351,7 +351,7 @@ export default function MarkerPanel({
           <button
             type="button"
             onClick={() => setAllMarkerVisibility(!allFilteredMarkersVisible)}
-            className="w-full rounded bg-[#424420] px-2 py-1 text-xs text-white transition-colors hover:bg-[#525530]"
+            className="w-full rounded bg-[#4a2570] px-2 py-1 text-xs text-white transition-colors hover:bg-[#5d3b80]"
           >
             {allFilteredMarkersVisible ? 'Hide all' : 'Show all'}
           </button>

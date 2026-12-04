@@ -73,8 +73,8 @@ RUN set -eux; \
     /usr/local/bin/pmtiles version
 
 # Labels
-LABEL org.opencontainers.image.title="Project NOMAD" \
-      org.opencontainers.image.description="The Project NOMAD Official Docker image" \
+LABEL org.opencontainers.image.title="The Alcove" \
+      org.opencontainers.image.description="The Alcove offline knowledge server image" \
       org.opencontainers.image.version="${VERSION}" \
       org.opencontainers.image.created="${BUILD_DATE}" \
       org.opencontainers.image.revision="${VCS_REF}" \

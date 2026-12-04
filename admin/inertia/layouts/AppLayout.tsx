@@ -41,29 +41,19 @@ export default function AppLayout({
       <div
         className={classNames(
           'flex cursor-pointer items-center justify-center',
-          compact ? 'gap-3 p-3 flex-row' : 'gap-2 p-2 flex-col'
+          compact ? 'gap-3 p-3 flex-row' : 'flex-col py-[5px]'
         )}
         onClick={() => router.visit('/home')}
       >
         <img
-          src="/alcove-primary.svg"
+          src={compact ? '/the_alcove_banner_hammer_sickle.svg' : '/the_alcove_banner_cyber_arm_raised_fist.svg'}
           alt="The Alcove"
-          className={compact ? 'h-12 w-12 object-contain' : 'h-40 w-40 object-contain'}
+          className={compact ? 'h-12 w-12 object-contain' : 'h-[240px] w-auto max-w-full object-contain'}
         />
-        <h1
-          className={classNames(
-            'font-bold text-desert-green',
-            compact ? 'text-2xl' : 'text-5xl'
-          )}
-        >
-          Command Center
-        </h1>
+        {compact && (
+          <h1 className="font-bold text-desert-green text-2xl">Command Center</h1>
+        )}
       </div>
-      <hr className={
-        classNames(
-          "text-desert-green font-semibold h-[1.5px] bg-desert-green border-none",
-          !compact && window.location.pathname !== '/home' ? "mt-12 md:mt-0" : "mt-0"
-        )} />
       <div className="flex-1 w-full bg-desert">{children}</div>
       <Footer />
 
