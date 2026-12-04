@@ -126,7 +126,7 @@ get_local_ip() {
 generate_secret() {
   # head|tr|cut (not tr|head): with pipefail, an early-exiting consumer
   # SIGPIPEs the producer and kills the script under set -e
-  head -c 64 /dev/urandom | LC_ALL=C tr -dc 'A-Za-z0-9' | cut -c1-32
+  head -c 256 /dev/urandom | LC_ALL=C tr -dc 'A-Za-z0-9' | cut -c1-32
 }
 
 create_alcove_directory() {
