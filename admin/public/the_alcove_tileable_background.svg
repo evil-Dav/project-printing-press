@@ -1,1 +1,21 @@
-<svg width="100%" viewBox="0 0 690 290" role="img" xmlns="http://www.w3.org/2000/svg" xmlns:c2pa="http://c2pa.org/manifest"><title>The Alcove tileable background</title><desc>Dark plum background tile repeated five times across, with faint wine-coloured gears, violet constellations, gold stars, crescents and concentric orbit arcs.</desc><defs><pattern id="alcove-tile" width="136" height="140" patternUnits="userSpaceOnUse"><circle cx="34" cy="35" r="14" fill="none" stroke="#6b2438" stroke-width="4" stroke-dasharray="5 3"/><circle cx="34" cy="35" r="11" fill="none" stroke="#6b2438" stroke-width="1.2"/><circle cx="34" cy="35" r="3" fill="#6b2438"/><polyline points="84,34 100,18 118,36 108,58" fill="none" stroke="#4b2f66" stroke-width="1"/><circle cx="84" cy="34" r="2" fill="#8a7040"/><circle cx="100" cy="18" r="2" fill="#8a7040"/><circle cx="118" cy="36" r="2" fill="#8a7040"/><circle cx="108" cy="58" r="2" fill="#8a7040"/><path transform="translate(100 100)" d="M0-6L1.6-1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6-1.6Z" fill="#8a7040"/><circle cx="30" cy="104" r="9" fill="#4b2f66"/><circle cx="34" cy="101" r="8" fill="#1b1020"/><g fill="none" stroke="#6b2438" stroke-width="1"><path d="M56 134A12 12 0 0 1 80 134"/><path d="M48 134A20 20 0 0 1 88 134"/><path d="M40 134A28 28 0 0 1 96 134"/></g><path d="M65 70h6M68 67v6" stroke="#4b2f66" stroke-width="1" fill="none"/></pattern></defs><rect width="680" height="280" fill="#1b1020"/><rect width="680" height="280" fill="url(#alcove-tile)"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="136" height="136" viewBox="0 0 136 136">
+  <rect width="136" height="136" fill="#1b1020"/>
+  <g fill="none" stroke="#6b2438">
+    <circle cx="34" cy="34" r="18" stroke-width="5" stroke-dasharray="5 3.08"/>
+    <circle cx="34" cy="34" r="14.5" stroke-width="1.2"/>
+    <circle cx="102" cy="102" r="18" stroke-width="5" stroke-dasharray="5 3.08"/>
+    <circle cx="102" cy="102" r="14.5" stroke-width="1.2"/>
+  </g>
+  <g fill="#6b2438"><circle cx="34" cy="34" r="3.5"/><circle cx="102" cy="102" r="3.5"/></g>
+  <g fill="none" stroke="#4b2f66" stroke-width="1.6" stroke-linejoin="round">
+    <path d="M0 68H45L56 57H80L91 68H136"/>
+    <path d="M68 0V34L75 41V95L68 102V136"/>
+  </g>
+  <g fill="none" stroke="#8a7040" stroke-width="1">
+    <circle cx="75" cy="57" r="3"/><circle cx="45" cy="68" r="2"/><circle cx="91" cy="68" r="2"/>
+    <circle cx="68" cy="34" r="2"/><circle cx="68" cy="102" r="2"/>
+  </g>
+  <path transform="translate(102 34) scale(1.1)" d="M0-6L1.6-1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6-1.6Z" fill="#8a7040"/>
+  <path transform="translate(34 102) scale(1.1)" d="M0-6L1.6-1.6L6 0L1.6 1.6L0 6L-1.6 1.6L-6 0L-1.6-1.6Z" fill="#8a7040"/>
+  <path d="M65 68h6M68 65v6" stroke="#4b2f66" stroke-width="1" fill="none"/>
+</svg>

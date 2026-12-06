@@ -56,9 +56,9 @@ const StyledButton: React.FC<StyledButtonProps> = ({
     switch (variant) {
       case 'primary':
         return clsx(
-          'bg-desert-green text-white',
-          'hover:bg-btn-green-hover hover:shadow-lg',
-          'active:bg-btn-green-active',
+          'bg-desert-green text-on-brass',
+          'hover:bg-btn-green-hover hover:text-text-primary hover:shadow-lg',
+          'active:bg-btn-green-active active:text-text-primary',
           'disabled:bg-desert-green-light disabled:text-desert-stone-light',
           baseTransition,
           baseHover
@@ -67,8 +67,8 @@ const StyledButton: React.FC<StyledButtonProps> = ({
       case 'secondary':
         return clsx(
           'bg-desert-tan text-white',
-          'hover:bg-desert-tan-dark hover:shadow-lg',
-          'active:bg-desert-tan-dark',
+          'hover:bg-desert-tan-dark hover:text-on-brass hover:shadow-lg',
+          'active:bg-desert-tan-dark active:text-on-brass',
           'disabled:bg-desert-tan-lighter disabled:text-desert-stone-light',
           baseTransition,
           baseHover
@@ -77,8 +77,8 @@ const StyledButton: React.FC<StyledButtonProps> = ({
       case 'danger':
         return clsx(
           'bg-desert-red text-white',
-          'hover:bg-desert-red-dark hover:shadow-lg',
-          'active:bg-desert-red-dark',
+          'hover:brightness-110 hover:shadow-lg',
+          'active:brightness-90',
           'disabled:bg-desert-red-lighter disabled:text-desert-stone-light',
           baseTransition,
           baseHover
@@ -107,7 +107,7 @@ const StyledButton: React.FC<StyledButtonProps> = ({
       case 'ghost':
         return clsx(
           'bg-transparent text-desert-green',
-          'hover:bg-desert-sand hover:text-desert-green-dark',
+          'hover:bg-surface-secondary hover:text-text-primary',
           'active:bg-desert-green-lighter',
           'disabled:text-desert-stone-light',
           baseTransition
@@ -116,8 +116,8 @@ const StyledButton: React.FC<StyledButtonProps> = ({
       case 'outline':
         return clsx(
           'bg-transparent border-2 border-desert-green text-desert-green',
-          'hover:bg-desert-green hover:text-white hover:border-btn-green-hover',
-          'active:bg-btn-green-hover active:border-btn-green-active',
+          'hover:bg-desert-green hover:text-on-brass hover:border-btn-green-hover',
+          'active:bg-btn-green-hover active:border-btn-green-active active:text-text-primary',
           'disabled:border-desert-green-lighter disabled:text-desert-stone-light',
           baseTransition,
           baseHover
@@ -153,7 +153,7 @@ const StyledButton: React.FC<StyledButtonProps> = ({
         getSizeClasses(),
         getVariantClasses(),
         isDisabled ? 'pointer-events-none opacity-60' : 'cursor-pointer',
-        'items-center justify-center rounded-md font-semibold focus:outline-none focus:ring-2 focus:ring-desert-green-light focus:ring-offset-2 focus:ring-offset-desert-sand disabled:cursor-not-allowed disabled:shadow-none',
+        'items-center justify-center rounded-md font-semibold focus:outline-none focus:ring-2 focus:ring-desert-green focus:ring-offset-2 focus:ring-offset-surface-primary disabled:cursor-not-allowed disabled:shadow-none',
         className
       )}
       {...props}

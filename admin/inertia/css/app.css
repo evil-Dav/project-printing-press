@@ -22,7 +22,7 @@
   --color-desert-tan-lighter: #2d1648;
 
   --color-desert-red-dark: #cfa75f;
-  --color-desert-red: #cfa75f;
+  --color-desert-red: #c23a58;
   --color-desert-red-light: #cfa75f;
   --color-desert-red-lighter: #6b2438;
 
@@ -42,18 +42,29 @@
   --color-surface-elevated: #3a1c5c;
   --color-text-primary: #f2e4b7;
   --color-text-secondary: #cfa75f;
-  --color-text-muted: #4b2f66;
-  --color-border-default: #3a1c5c;
+  --color-text-muted: #b4a3c7;
+  --color-border-default: #5b3a80;
   --color-border-subtle: #2d1648;
 
   /* Button interactive states (wine hover/active on brass accent) */
   --color-btn-green-hover: #6b2438;
   --color-btn-green-active: #5b1727;
+
+  /* Dark ink for text that sits on brass (tiles, buttons) */
+  --color-on-brass: #1b1020;
+}
+
+html {
+  background-color: var(--color-surface-primary);
 }
 
 body {
-  background-color: var(--color-desert-sand);
+  min-height: 100vh;
+  background-color: var(--color-surface-primary);
+  /* Seamless 136px tile: every edge matches, no transparent margins */
   background-image: url('/the_alcove_tileable_background.svg');
+  background-repeat: repeat;
+  background-size: 136px 136px;
   color: var(--color-text-primary);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
@@ -90,7 +101,7 @@ body {
 
   /* Red: brass for contrast on dark bg */
   --color-desert-red-dark: #cfa75f;
-  --color-desert-red: #cfa75f;
+  --color-desert-red: #c23a58;
   --color-desert-red-light: #cfa75f;
   --color-desert-red-lighter: #6b2438;
 
@@ -112,8 +123,8 @@ body {
   --color-surface-elevated: #3a1c5c;
   --color-text-primary: #f2e4b7;
   --color-text-secondary: #cfa75f;
-  --color-text-muted: #4b2f66;
-  --color-border-default: #4a2570;
+  --color-text-muted: #b4a3c7;
+  --color-border-default: #5b3a80;
   --color-border-subtle: #3a1c5c;
 
   /* Button interactive states */
@@ -123,22 +134,7 @@ body {
   color-scheme: dark;
 }
 
-/* Keep foreground accents readable without lightening brass button backgrounds. */
-[data-theme="dark"] .text-desert-green {
-  color: var(--color-desert-green-foreground);
-}
-
-[data-theme="dark"] .hover\:text-desert-green:hover {
-  color: var(--color-desert-green-foreground);
-}
-
-[data-theme="dark"] .hover\:text-desert-green\/80:hover {
-  color: color-mix(in oklab, var(--color-desert-green-foreground) 80%, transparent);
-}
-
-[data-theme="dark"] .group-hover\:text-desert-green:is(:where(.group):hover *) {
-  color: var(--color-desert-green-foreground);
-}
+/* Accent text stays brass in dark mode. Text that sits on brass uses text-on-brass. */
 
 /* MapLibre popup styling for dark mode */
 [data-theme="dark"] .maplibregl-popup-content {
@@ -226,9 +222,3 @@ body {
   background-color: var(--color-text-muted);
 }
 
-/* The Alcove: tiled background for the dark theme */
-[data-theme="dark"] body {
-  background-image: url('/the_alcove_tileable_background.svg');
-  background-repeat: repeat;
-  background-size: 690px auto;
-}

@@ -285,7 +285,7 @@ export default function Home(props: {
               className={
                 isLinkTile
                   ? `relative rounded border-2 border-dashed ${tileColor.border} ${tileColor.bg} text-text-primary hover:bg-surface-secondary transition-colors shadow-sm h-48 flex flex-col items-center justify-center cursor-pointer text-center px-4`
-                  : 'relative rounded border-desert-green border-2 bg-desert-green hover:bg-transparent hover:text-text-primary text-white transition-colors shadow-sm h-48 flex flex-col items-center justify-center cursor-pointer text-center px-4'
+                  : 'relative rounded border-desert-green border-2 bg-desert-green text-on-brass hover:bg-surface-secondary hover:text-text-primary transition-colors shadow-sm h-48 flex flex-col items-center justify-center cursor-pointer text-center px-4'
               }
             >
               {isLinkTile && (
@@ -320,7 +320,7 @@ export default function Home(props: {
 
             return (
               <div key={item.label} className="group relative">
-                <a href={item.to} target="_blank" rel="noopener noreferrer">
+                <a href={item.to} target="_blank" rel="noopener noreferrer" className="block rounded bg-surface-primary">
                   {tileContent}
                 </a>
 
@@ -351,7 +351,7 @@ export default function Home(props: {
                       }}
                       title="Edit this link"
                       aria-label="Edit this link"
-                      className="rounded p-1 text-text-muted hover:bg-surface-secondary hover:text-text-primary"
+                      className="rounded p-1 bg-surface-primary/80 text-text-secondary hover:bg-surface-secondary hover:text-text-primary"
                     >
                       <IconPencil size={16} />
                     </button>
@@ -360,7 +360,7 @@ export default function Home(props: {
                       onClick={() => setPendingDelete(tile.service_name)}
                       title="Remove this link"
                       aria-label="Remove this link"
-                      className="rounded p-1 text-text-muted hover:bg-surface-secondary hover:text-desert-red"
+                      className="rounded p-1 bg-surface-primary/80 text-text-secondary hover:bg-surface-secondary hover:text-desert-red"
                     >
                       <IconTrash size={16} />
                     </button>
@@ -388,7 +388,7 @@ export default function Home(props: {
             setEditingTile(null)
             setLinkModalOpen(true)
           }}
-          className="rounded border-2 border-dashed border-border-default bg-transparent text-text-muted hover:border-desert-green hover:text-text-primary transition-colors h-48 flex flex-col items-center justify-center cursor-pointer text-center px-4"
+          className="rounded border-2 border-dashed border-border-default bg-surface-primary/80 text-text-secondary hover:border-desert-green hover:text-text-primary transition-colors h-48 flex flex-col items-center justify-center cursor-pointer text-center px-4"
         >
           <IconPlus size={40} />
           <h3 className="font-bold text-xl mt-2">Add a Link</h3>
